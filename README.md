@@ -31,6 +31,9 @@ The main metrics are top-1 accuracy, empirical marginal coverage, coverage gap `
 | `notebooks/03_conformal_methods.ipynb` | 5–7 | LAC, APS, RAPS, and corruption results |
 | `notebooks/04_label_shift_experiments.ipynb` | 8 | Class-conditional and label-shift analysis |
 | `notebooks/05_final_analysis.ipynb` | 9 | Final figures, tables, and interpretation |
+| `notebooks/06_shift_aware_baselines.ipynb` | 10 | Class-conditional, label-weighted, covariate-weighted and recalibrated conformal |
+| `notebooks/07_robustness_checks.ipynb` | 11 | 100 splits, bootstrap intervals, alpha, lambda, confidence vs. accuracy |
+| `notebooks/08_presentation_figures.ipynb` | 12 | Worked examples and all final-presentation figures |
 
 More details and the run status of each notebook are in [`notebooks/README.md`](notebooks/README.md).
 
@@ -44,7 +47,9 @@ To recompute the experimental metrics from a GitHub clone, start with `notebooks
 
 `notebooks/02_cache_model_outputs_colab.ipynb` audits the complete committed cache bundle without inference. If caches must be regenerated, that notebook needs the fixed model checkpoints and approved CIFAR-10-C arrays; a CUDA runtime is recommended. Re-running the official training notebooks requires the CIFAR-10 training data and a CUDA runtime. Large source datasets, downloaded archives, resumable checkpoints, and per-epoch training histories stay outside Git.
 
-Do not use calibration/evaluation data for checkpoint selection, and do not recalibrate on shifted data.
+Stages 10-12 (`06`-`08`) also run from the committed caches. `06` and `07` need only CPU (about one minute in total). `08` additionally runs the two committed checkpoints on the 10,000 test images to build the example pictures, which takes about one minute on a laptop GPU. The shared vectorized code is in `src/conformal.py`; `06` first asserts that it reproduces all saved Stage 5-8 rows exactly.
+
+Do not use calibration/evaluation data for checkpoint selection. The main protocol never recalibrates on shifted data; the recalibrated results in Stage 10 are labeled as oracle baselines.
 
 ## Findings and interpretation
 
@@ -61,6 +66,16 @@ Equally averaging all 45 pair-focused priors returns the uniform prior by symmet
 ![Coverage for all 45 label-shift class pairs](figures/figure6_label_shift_rotation_coverage.png)
 
 The 18 baseline reconstructions matched the saved clean metrics to numerical precision (maximum absolute error below 2.3e-16). The Stage 9 class-group contrast table compares cat/dog with its complementary eight classes and airplane/automobile with its own complementary eight classes. It verifies the balanced-to-severe coverage identity implied by the fixed Stage 8 priors. The notebook and figures show the mean and sample SD across three overlapping split sensitivity checks; these are not independent replications or confidence intervals. Standard exchangeability-based coverage guarantees do not directly apply when the evaluation distribution changes.
+
+### Stages 10-11: recovery and robustness
+
+All numbers below are means over 100 random 5,000/5,000 splits (seeds 0-99, which include 42-44).
+
+- **Label shift can be repaired without labels.** With a frozen threshold, 10-12 of 45 severe class pairs fall more than one point below 0.90 for LAC (3-4 for APS/RAPS with the Standard model). Class-conditional thresholds and label-weighted conformal with BBSE weights from 1,000 unlabeled images both leave 0 of 45, with average sets 0.02-1.4% larger. These corrections follow Podkopaev and Ramdas (2021) and Lipton et al. (2018) and are used as baselines, not as new methods.
+- **Corruption needs labels.** Recalibrating on labeled corrupted images returns every condition to 0.899-0.901 coverage, but at noise severity 5 the average APS set has 7.3 labels for Standard and 2.5 for AugMix. About 100 labeled images already give mean coverage 0.90 (SD about 0.03 per draw).
+- **Covariate weighting without labels only helps for mild corruption.** At noise severity 5 the Standard LAC coverage rises from 0.17 to 0.56; the effective calibration size is about 16 of 5,000.
+- **Why coverage falls:** at noise severity 5 the Standard model is 26.5% accurate with 85.0% mean confidence. Temperature scaling on clean data does not change this picture.
+- **Robustness:** the conclusions hold for alpha in {0.01, 0.05, 0.10, 0.20}. A larger RAPS penalty lowers coverage under noise. Bootstrap 95% intervals for AugMix minus Standard at noise severity 5 are 0.36-0.43 across the three scores. The clean APS run flagged in Stage 6 (0.914) is the highest of 100 splits with mean 0.900.
 
 ## Limitations
 
@@ -82,18 +97,22 @@ The [project proposal](revised_conformal_proposal.pdf) cites the seven papers be
 | AugMix training | [4. Hendrycks et al. (ICLR 2020), *AugMix: A Simple Data Processing Method to Improve Robustness and Uncertainty*](https://arxiv.org/abs/1912.02781) | [Author implementation](https://github.com/google-research/augmix) |
 | APS | [5. Romano, Sesia, and Candès (NeurIPS 2020), *Classification with Valid and Adaptive Coverage*](https://arxiv.org/abs/2006.02544) | [Author implementation](https://github.com/msesia/arc) |
 | Conformal prediction under shift: background | [6. Tibshirani et al. (NeurIPS 2019), *Conformal Prediction Under Covariate Shift*](https://arxiv.org/abs/1904.06019) | Background for the exchangeability limitation |
+| Label-shift conformal weighting (Stage 10 baseline) | [8. Podkopaev and Ramdas (UAI 2021), *Distribution-Free Uncertainty Quantification for Classification Under Label Shift*](https://arxiv.org/abs/2103.03323) | Weighting formula implemented in `src/conformal.py` |
+| Label-shift weight estimation (BBSE) | [9. Lipton, Wang and Smola (ICML 2018), *Detecting and Correcting for Label Shift with Black Box Predictors*](https://arxiv.org/abs/1802.03916) | Implemented in `src/conformal.py` |
+| Related: PAC sets under label shift | [10. Si et al. (ICLR 2024), *PAC Prediction Sets Under Label Shift*](https://arxiv.org/abs/2310.12964) | Background |
+| Related: conformal vision models under shift | [11. Kasa and Taylor (2023), *Empirically Validating Conformal Prediction on Modern Vision Architectures Under Distribution Shift and Long-tailed Data*](https://arxiv.org/abs/2307.01088) | Background |
 | Evaluation across different shift mechanisms: motivation | [7. Guille-Escuret et al. (NeurIPS 2024), *Expecting the Unexpected: Towards Broad Out-of-Distribution Detection*](https://arxiv.org/abs/2308.11480) | Background for studying two distinct shift mechanisms |
 
 Clean images and class definitions come from the [official CIFAR-10 dataset](https://www.cs.toronto.edu/~kriz/cifar.html). This project uses the original CIFAR-10 test ordering to align clean predictions, corruption predictions, and fixed split indices.
 
 ## Completed scope
 
-Experimental Stages 1–9 are complete, including the saved analysis tables and figures.
+Experimental Stages 1–12 are complete, including the saved analysis tables and figures.
 
 ## Project layout
 
 - `notebooks/`: inspectable experimental workflow
-- `src/`: small shared model utility
+- `src/`: shared model definition, vectorized conformal code, and CIFAR-10-C formulas for example images
 - `data/`: the tracked CIFAR-10 test batch used for label checks and the three fixed split-index files used by Stages 5–8. Run `notebooks/00_environment_and_data.ipynb` with an existing local CIFAR-10 copy or ZIP to prepare the data and generate the split files. The full CIFAR-10 dataset is not in Git.
 - `checkpoints/`: final Standard and AugMix model weights and their training configurations
 - `cached_outputs/stage4_predictions/`: audited model predictions used by the shared analysis

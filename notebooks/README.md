@@ -12,6 +12,9 @@ These notebooks contain the primary experimental workflow. The Colab exports ret
 | `03_conformal_methods.ipynb` | 5–7 | LAC, APS, and RAPS calibration and corruption evaluation | Yes; includes the APS clean-coverage flag and its independent audit |
 | `04_label_shift_experiments.ipynb` | 8 | Class-conditional metrics and all 45 emphasized class-pair rotations | Yes; baseline audit, 136 priors, full rotation, and illustrative contrasts |
 | `05_final_analysis.ipynb` | 9 | Final tables and figures from saved CSVs | Yes; saved summaries, figures, and source checks |
+| `06_shift_aware_baselines.ipynb` | 10 | Class-conditional, label-weighted, covariate-weighted and recalibrated baselines on 100 splits | Yes; includes the exact-reproduction audit of Stages 5-8 |
+| `07_robustness_checks.ipynb` | 11 | 100 splits, bootstrap intervals, alpha, lambda, confidence, temperature scaling | Yes |
+| `08_presentation_figures.ipynb` | 12 | Worked examples and final-presentation figures | Yes; includes the CIFAR-10-C regeneration audit |
 
 Stages 5–7 are combined in one executed notebook because the methods share the same cached probabilities, saved splits, and corruption conditions. Corruption evaluation is included there; it does not add another model or shift type.
 
