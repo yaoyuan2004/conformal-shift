@@ -4,6 +4,15 @@
 
 This course project compares two CIFAR-style ResNet-18 classifiers and three split-conformal prediction methods. The notebooks are the primary interface; each stage explains its definitions, inputs, checks, and saved outputs.
 
+## Final presentation and report
+
+The final presentation was delivered on December 2, 2026. The team's final PDFs are preserved unchanged under stable filenames:
+
+- [Final report](final_report.pdf): 9 pages.
+- [Final presentation](final_presentation.pdf): 24 slides.
+
+The final PDFs describe an expanded analysis with 100 random splits, bootstrap intervals, corrupted-data recalibration, unlabeled corruption weighting, and label-shift correction baselines. Those additions are not implemented in the current committed notebooks, which retain the three-split, frozen-clean-threshold Stage 1–9 workflow. The reproduction instructions and numerical summaries below describe that committed workflow; they do not reproduce every result in the final PDFs. The code and saved outputs for the expanded analysis still need to be reconciled with the repository.
+
 ## Scope
 
 - **Data:** CIFAR-10 for training and clean calibration/evaluation; CIFAR-10-C for the approved corruption conditions; clean CIFAR-10 predictions are reweighted for label shift.
@@ -44,7 +53,7 @@ To recompute the experimental metrics from a GitHub clone, start with `notebooks
 
 `notebooks/02_cache_model_outputs_colab.ipynb` audits the complete committed cache bundle without inference. If caches must be regenerated, that notebook needs the fixed model checkpoints and approved CIFAR-10-C arrays; a CUDA runtime is recommended. Re-running the official training notebooks requires the CIFAR-10 training data and a CUDA runtime. Large source datasets, downloaded archives, resumable checkpoints, and per-epoch training histories stay outside Git.
 
-Do not use calibration/evaluation data for checkpoint selection, and do not recalibrate on shifted data.
+Do not use calibration/evaluation data for checkpoint selection. When reproducing the committed frozen-threshold baseline, do not recalibrate on shifted data.
 
 ## Findings and interpretation
 
@@ -92,6 +101,7 @@ Experimental Stages 1–9 are complete, including the saved analysis tables and 
 
 ## Project layout
 
+- `final_report.pdf`, `final_presentation.pdf`: the team's final report and delivered presentation; see the reproduction-scope note above.
 - `notebooks/`: inspectable experimental workflow
 - `src/`: small shared model utility
 - `data/`: the tracked CIFAR-10 test batch used for label checks and the three fixed split-index files used by Stages 5–8. Run `notebooks/00_environment_and_data.ipynb` with an existing local CIFAR-10 copy or ZIP to prepare the data and generate the split files. The full CIFAR-10 dataset is not in Git.
