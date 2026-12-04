@@ -1,0 +1,259 @@
+{
+ "thresholds": {
+  "standard_resnet18/LAC": 0.0474,
+  "standard_resnet18/APS": 0.9251,
+  "standard_resnet18/RAPS": 0.9281,
+  "augmix_resnet18/LAC": 0.1565,
+  "augmix_resnet18/APS": 0.9096,
+  "augmix_resnet18/RAPS": 0.9121
+ },
+ "examples": {
+  "easy/standard_resnet18": {
+   "index": 6099,
+   "true": "horse",
+   "U": 0.5689,
+   "top4": [
+    [
+     "horse",
+     0.9997
+    ],
+    [
+     "airplane",
+     0.0001
+    ],
+    [
+     "dog",
+     0.0
+    ],
+    [
+     "deer",
+     0.0
+    ]
+   ],
+   "sets": {
+    "LAC": [
+     "horse"
+    ],
+    "APS": [
+     "horse"
+    ],
+    "RAPS": [
+     "horse"
+    ]
+   }
+  },
+  "easy/augmix_resnet18": {
+   "index": 6099,
+   "true": "horse",
+   "U": 0.5689,
+   "top4": [
+    [
+     "horse",
+     0.9992
+    ],
+    [
+     "ship",
+     0.0002
+    ],
+    [
+     "airplane",
+     0.0002
+    ],
+    [
+     "bird",
+     0.0001
+    ]
+   ],
+   "sets": {
+    "LAC": [
+     "horse"
+    ],
+    "APS": [
+     "horse"
+    ],
+    "RAPS": [
+     "horse"
+    ]
+   }
+  },
+  "hard/standard_resnet18": {
+   "index": 9522,
+   "true": "cat",
+   "U": 0.5025,
+   "top4": [
+    [
+     "cat",
+     0.5906
+    ],
+    [
+     "dog",
+     0.2154
+    ],
+    [
+     "bird",
+     0.1752
+    ],
+    [
+     "horse",
+     0.0116
+    ]
+   ],
+   "sets": {
+    "LAC": [],
+    "APS": [
+     "cat",
+     "dog",
+     "bird"
+    ],
+    "RAPS": [
+     "cat",
+     "dog"
+    ]
+   }
+  },
+  "hard/augmix_resnet18": {
+   "index": 9522,
+   "true": "cat",
+   "U": 0.5025,
+   "top4": [
+    [
+     "cat",
+     0.5208
+    ],
+    [
+     "dog",
+     0.2289
+    ],
+    [
+     "bird",
+     0.2236
+    ],
+    [
+     "deer",
+     0.0149
+    ]
+   ],
+   "sets": {
+    "LAC": [],
+    "APS": [
+     "cat",
+     "dog",
+     "bird"
+    ],
+    "RAPS": [
+     "cat",
+     "dog",
+     "bird"
+    ]
+   }
+  },
+  "noisy/standard_resnet18": {
+   "index": 6099,
+   "true": "horse",
+   "U": 0.5689,
+   "top4": [
+    [
+     "bird",
+     0.9992
+    ],
+    [
+     "deer",
+     0.0003
+    ],
+    [
+     "frog",
+     0.0003
+    ],
+    [
+     "airplane",
+     0.0001
+    ]
+   ],
+   "sets": {
+    "LAC": [
+     "bird"
+    ],
+    "APS": [
+     "bird"
+    ],
+    "RAPS": [
+     "bird"
+    ]
+   }
+  },
+  "noisy/augmix_resnet18": {
+   "index": 6099,
+   "true": "horse",
+   "U": 0.5689,
+   "top4": [
+    [
+     "horse",
+     0.998
+    ],
+    [
+     "dog",
+     0.0011
+    ],
+    [
+     "cat",
+     0.0004
+    ],
+    [
+     "frog",
+     0.0002
+    ]
+   ],
+   "sets": {
+    "LAC": [
+     "horse"
+    ],
+    "APS": [
+     "horse"
+    ],
+    "RAPS": [
+     "horse"
+    ]
+   }
+  }
+ },
+ "official_noise5_image_6099": {
+  "standard_resnet18": {
+   "top_probability": 0.9999,
+   "sets": {
+    "LAC": [
+     "bird"
+    ],
+    "APS": [
+     "bird"
+    ],
+    "RAPS": [
+     "bird"
+    ]
+   }
+  },
+  "augmix_resnet18": {
+   "top_probability": 0.999,
+   "sets": {
+    "LAC": [
+     "horse"
+    ],
+    "APS": [
+     "horse"
+    ],
+    "RAPS": [
+     "horse"
+    ]
+   }
+  }
+ },
+ "noise5_frequency_seed42_eval": {
+  "standard_resnet18": {
+   "APS set is one wrong label": 0.411,
+   "all three scores miss": 0.6306
+  },
+  "augmix_resnet18": {
+   "APS set is one wrong label": 0.1266,
+   "all three scores miss": 0.219
+  }
+ }
+}
