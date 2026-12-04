@@ -9,24 +9,24 @@
  },
  "examples": {
   "easy/standard_resnet18": {
-   "index": 693,
+   "index": 6099,
    "true": "horse",
-   "U": 0.4273,
+   "U": 0.5689,
    "top4": [
     [
      "horse",
-     1.0
+     0.9997
+    ],
+    [
+     "airplane",
+     0.0001
     ],
     [
      "dog",
      0.0
     ],
     [
-     "truck",
-     0.0
-    ],
-    [
-     "cat",
+     "deer",
      0.0
     ]
    ],
@@ -43,25 +43,25 @@
    }
   },
   "easy/augmix_resnet18": {
-   "index": 693,
+   "index": 6099,
    "true": "horse",
-   "U": 0.4273,
+   "U": 0.5689,
    "top4": [
     [
      "horse",
-     1.0
+     0.9992
     ],
     [
-     "deer",
-     0.0
-    ],
-    [
-     "bird",
-     0.0
+     "ship",
+     0.0002
     ],
     [
      "airplane",
-     0.0
+     0.0002
+    ],
+    [
+     "bird",
+     0.0001
     ]
    ],
    "sets": {
@@ -83,19 +83,19 @@
    "top4": [
     [
      "cat",
-     0.591
+     0.5906
     ],
     [
      "dog",
-     0.215
+     0.2154
     ],
     [
      "bird",
-     0.175
+     0.1752
     ],
     [
      "horse",
-     0.012
+     0.0116
     ]
    ],
    "sets": {
@@ -118,19 +118,19 @@
    "top4": [
     [
      "cat",
-     0.521
+     0.5208
     ],
     [
      "dog",
-     0.229
+     0.2289
     ],
     [
      "bird",
-     0.224
+     0.2236
     ],
     [
      "deer",
-     0.015
+     0.0149
     ]
    ],
    "sets": {
@@ -148,25 +148,25 @@
    }
   },
   "noisy/standard_resnet18": {
-   "index": 693,
+   "index": 6099,
    "true": "horse",
-   "U": 0.4273,
+   "U": 0.5689,
    "top4": [
     [
      "bird",
-     0.998
+     0.9992
     ],
     [
      "deer",
-     0.001
+     0.0003
     ],
     [
      "frog",
-     0.0
+     0.0003
     ],
     [
-     "cat",
-     0.0
+     "airplane",
+     0.0001
     ]
    ],
    "sets": {
@@ -182,38 +182,78 @@
    }
   },
   "noisy/augmix_resnet18": {
-   "index": 693,
+   "index": 6099,
    "true": "horse",
-   "U": 0.4273,
+   "U": 0.5689,
    "top4": [
     [
      "horse",
-     0.515
-    ],
-    [
-     "deer",
-     0.482
-    ],
-    [
-     "bird",
-     0.002
+     0.998
     ],
     [
      "dog",
-     0.001
+     0.0011
+    ],
+    [
+     "cat",
+     0.0004
+    ],
+    [
+     "frog",
+     0.0002
     ]
    ],
    "sets": {
-    "LAC": [],
+    "LAC": [
+     "horse"
+    ],
     "APS": [
-     "horse",
-     "deer"
+     "horse"
     ],
     "RAPS": [
-     "horse",
-     "deer"
+     "horse"
     ]
    }
+  }
+ },
+ "official_noise5_image_6099": {
+  "standard_resnet18": {
+   "top_probability": 0.9999,
+   "sets": {
+    "LAC": [
+     "bird"
+    ],
+    "APS": [
+     "bird"
+    ],
+    "RAPS": [
+     "bird"
+    ]
+   }
+  },
+  "augmix_resnet18": {
+   "top_probability": 0.999,
+   "sets": {
+    "LAC": [
+     "horse"
+    ],
+    "APS": [
+     "horse"
+    ],
+    "RAPS": [
+     "horse"
+    ]
+   }
+  }
+ },
+ "noise5_frequency_seed42_eval": {
+  "standard_resnet18": {
+   "APS set is one wrong label": 0.411,
+   "all three scores miss": 0.6306
+  },
+  "augmix_resnet18": {
+   "APS set is one wrong label": 0.1266,
+   "all three scores miss": 0.219
   }
  }
 }

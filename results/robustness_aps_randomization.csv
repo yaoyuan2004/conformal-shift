@@ -1,0 +1,7 @@
+model,variant,q_hat,coverage,set_size,empty
+standard_resnet18,randomized,0.9264201532329753,0.900354,0.994974,0.068498
+standard_resnet18,U=1 recalibrated,0.9999175267087412,0.899798,3.91498,0.09797399999999999
+standard_resnet18,always keep crossing label,0.9264201532329753,0.975496,1.095972,0.0
+augmix_resnet18,randomized,0.9124475918725706,0.89967,1.026724,0.07765
+augmix_resnet18,U=1 recalibrated,0.9993873307760804,0.8989,2.761618,0.09983399999999999
+augmix_resnet18,always keep crossing label,0.9124475918725706,0.984136,1.155802,0.0
