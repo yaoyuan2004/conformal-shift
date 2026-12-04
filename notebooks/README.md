@@ -1,6 +1,6 @@
 # Notebook guide
 
-These notebooks contain the primary experimental workflow. The Colab exports retain their saved outputs; Google Colab commonly leaves `execution_count` unset even when outputs are present.
+These notebooks implement the workflow from data preparation through the final analysis. Saved outputs are included for inspection.
 
 | Notebook | Stage | Purpose | Saved run output |
 |---|---:|---|---|
@@ -12,6 +12,9 @@ These notebooks contain the primary experimental workflow. The Colab exports ret
 | `03_conformal_methods.ipynb` | 5–7 | LAC, APS, and RAPS calibration and corruption evaluation | Yes; includes the APS clean-coverage flag and its independent audit |
 | `04_label_shift_experiments.ipynb` | 8 | Class-conditional metrics and all 45 emphasized class-pair rotations | Yes; baseline audit, 136 priors, full rotation, and illustrative contrasts |
 | `05_final_analysis.ipynb` | 9 | Final tables and figures from saved CSVs | Yes; saved summaries, figures, and source checks |
+| `06_shift_aware_baselines.ipynb` | 10 | Class-conditional, label-weighted, covariate-weighted and recalibrated baselines on 100 splits | Yes; includes the exact-reproduction audit of Stages 5-8 |
+| `07_robustness_checks.ipynb` | 11 | 100 splits, bootstrap intervals, alpha, lambda, confidence, temperature scaling | Yes |
+| `08_presentation_figures.ipynb` | 12 | Worked examples and final-presentation figures | Yes; includes the CIFAR-10-C regeneration audit |
 
 Stages 5–7 are combined in one executed notebook because the methods share the same cached probabilities, saved splits, and corruption conditions. Corruption evaluation is included there; it does not add another model or shift type.
 
@@ -25,3 +28,30 @@ Stages 5–7 are combined in one executed notebook because the methods share the
 - The full-rotation section in Stage 8 can run on its own from the saved class-conditional metrics, baseline audit, and illustrative-result CSVs. It performs CPU reweighting for all 45 pairs and reproduces the existing example rows. Stage 9 includes the full pair-distribution figure and keeps the two detailed contrasts as examples.
 
 The local pre-training notebook is supporting evidence. It does not count toward either official 75-epoch run.
+
+## Additional analyses and presentation figures
+
+- `06_shift_aware_baselines.ipynb` compares class-conditional, label-weighted, covariate-weighted, and recalibrated baselines using cached predictions. Its opening audit checks compatibility with the Stage 5-8 results.
+- `07_robustness_checks.ipynb` adds 100 splits, bootstrap intervals, and sensitivity analyses using the same caches on CPU.
+- `08_presentation_figures.ipynb` generates the final plots and worked examples. It also loads the saved model checkpoints and runs inference to audit regenerated corruption images. Its saved figures are already available under `figures/`.
+
+The original three-split analysis describes sensitivity to overlapping partitions. The expanded analyses use 100 splits and bootstrap intervals; these do not include training randomness because there is one trained network per recipe. Frozen-threshold results and the shift-aware baselines have different information requirements, as specified in Notebook 06.
+
+## Methods and references
+
+Score definitions and numerical checks are given in `03_conformal_methods.ipynb`; the additional correction methods are described in `06_shift_aware_baselines.ipynb`. The [proposal](../revised_conformal_proposal.pdf) and [final report](../final_report.pdf) provide the study design and interpretation.
+
+| Role in this project | Reference | Reference implementation or data |
+|---|---|---|
+| Split conformal prediction and LAC background | [1. Angelopoulos and Bates (2023), *A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification*](https://arxiv.org/abs/2107.07511) | [Author tutorial notebooks](https://github.com/aangelopoulos/conformal-prediction) |
+| RAPS | [2. Angelopoulos et al. (ICLR 2021), *Uncertainty Sets for Image Classifiers Using Conformal Prediction*](https://arxiv.org/abs/2009.14193) | [Author implementation](https://github.com/aangelopoulos/conformal_classification) |
+| Common image corruptions | [3. Hendrycks and Dietterich (ICLR 2019), *Benchmarking Neural Network Robustness to Common Corruptions and Perturbations*](https://arxiv.org/abs/1903.12261) | [CIFAR-10-C source data](https://zenodo.org/records/2535967) |
+| AugMix training | [4. Hendrycks et al. (ICLR 2020), *AugMix: A Simple Data Processing Method to Improve Robustness and Uncertainty*](https://arxiv.org/abs/1912.02781) | [Author implementation](https://github.com/google-research/augmix) |
+| APS | [5. Romano, Sesia, and Candès (NeurIPS 2020), *Classification with Valid and Adaptive Coverage*](https://arxiv.org/abs/2006.02544) | [Author implementation](https://github.com/msesia/arc) |
+| Conformal prediction under shift: background | [6. Tibshirani et al. (NeurIPS 2019), *Conformal Prediction Under Covariate Shift*](https://arxiv.org/abs/1904.06019) | Background for the exchangeability limitation |
+| Label-shift conformal weighting (Stage 10 baseline) | [8. Podkopaev and Ramdas (UAI 2021), *Distribution-Free Uncertainty Quantification for Classification Under Label Shift*](https://arxiv.org/abs/2103.03323) | Weighting formula implemented in `src/conformal.py` |
+| Class-conditional conformal (Stage 10 baseline) | [Vovk (ACML 2012), *Conditional Validity of Inductive Conformal Predictors*](https://proceedings.mlr.press/v25/vovk12.html); Sadinle, Lei and Wasserman (JASA 2019), *Least Ambiguous Set-Valued Classifiers with Bounded Error Levels* (also the LAC reference) | Implemented in `src/conformal.py` |
+| Label-shift weight estimation (BBSE) | [9. Lipton, Wang and Smola (ICML 2018), *Detecting and Correcting for Label Shift with Black Box Predictors*](https://arxiv.org/abs/1802.03916) | Implemented in `src/conformal.py` |
+| Related: PAC sets under label shift | [10. Si et al. (ICLR 2024), *PAC Prediction Sets Under Label Shift*](https://arxiv.org/abs/2310.12964) | Background |
+| Related: conformal vision models under shift | [11. Kasa and Taylor (2023), *Empirically Validating Conformal Prediction on Modern Vision Architectures Under Distribution Shift and Long-tailed Data*](https://arxiv.org/abs/2307.01088) | Background |
+| Evaluation across different shift mechanisms: motivation | [7. Guille-Escuret et al. (NeurIPS 2024), *Expecting the Unexpected: Towards Broad Out-of-Distribution Detection*](https://arxiv.org/abs/2308.11480) | Background for studying two distinct shift mechanisms |

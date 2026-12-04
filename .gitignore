@@ -36,3 +36,9 @@ env/
 # Local safety copies created during Stage 9 corrections (not analysis inputs)
 /figures/backups/
 /results/archive/
+
+# Local agent instructions
+AGENTS.md
+AGENT.md
+agents.md
+agent.md
