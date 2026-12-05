@@ -24,8 +24,7 @@ env/
 !/cached_outputs/stage4_predictions/augmix_resnet18/*.npz
 !/cached_outputs/stage4_predictions/standard_resnet18/*.npz
 
-# Keep only frozen inference-ready model weights; ignore resumable training state.
-# Per-epoch training logs and plots are local run records.
+# Keep final weights only; ignore resumable checkpoints and training logs
 /checkpoints/**/training_history.csv
 /checkpoints/**/training_loss_history.csv
 /checkpoints/**/learning_rate_history.csv
@@ -33,6 +32,7 @@ env/
 /checkpoints/**/learning_rate.png
 /checkpoints/**/*.pt
 !/checkpoints/**/final_model.pt
-# Local safety copies created during Stage 9 corrections (not analysis inputs)
+
+# Local backups
 /figures/backups/
 /results/archive/

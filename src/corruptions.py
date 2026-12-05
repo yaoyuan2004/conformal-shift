@@ -1,9 +1,4 @@
-"""CIFAR-10-C corruption formulas (Hendrycks & Dietterich, 2019) for illustration images.
-
-The experiments use the cached predictions on the official CIFAR-10-C arrays. These
-functions only create example pictures; notebook 08 checks that they reproduce the
-cached accuracies on all 10,000 test images.
-"""
+"""CIFAR-10-C corruption functions (Hendrycks & Dietterich, 2019) used for example figures."""
 
 import cv2
 import numpy as np
