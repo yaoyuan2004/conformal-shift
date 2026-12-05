@@ -1,11 +1,11 @@
-"""Small shared model definitions for the CIFAR-10 project."""
+"""CIFAR-10 ResNet-18 model definition."""
 
 from torch import nn
 from torchvision.models import resnet18
 
 
 def resnet18_cifar(num_classes: int = 10) -> nn.Module:
-    """Create a ResNet-18 with a CIFAR-appropriate 32x32 image stem."""
+    """ResNet-18 with a 3x3 conv stem for 32x32 CIFAR images."""
     model = resnet18(weights=None)
     model.conv1 = nn.Conv2d(
         in_channels=3,

@@ -1,8 +1,4 @@
-"""Vectorized split-conformal helpers shared by Stages 10-12.
-
-Score definitions match notebooks/03_conformal_methods.ipynb exactly; Stage 10
-asserts that they reproduce the saved Stage 5-8 metrics.
-"""
+"""Vectorized split-conformal helpers (LAC, APS, RAPS, shift-aware baselines)."""
 
 from pathlib import Path
 import math
@@ -32,7 +28,7 @@ def load_labels(root):
 
 
 def load_caches(root):
-    """Return probabilities and logits for the 20 audited Stage 4 caches."""
+    """Load cached probabilities and logits for all model/condition pairs."""
     labels, probs, logits = load_labels(root), {}, {}
     for model in MODELS:
         for cond in CONDITIONS:
